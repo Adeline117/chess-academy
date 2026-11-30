@@ -1,35 +1,35 @@
-# 整体是怎么搭的
+# How it's put together
 
-## 基本想法
+## The basic idea
 
-国际象棋训练要的功能——分析对局、找错、出题、复习、题库、陪练——网上都有做得不错的开源项目了，没必要自己从头写。所以这个系统的思路是：挑几个还在维护的开源项目，各自负责一块，再写薄薄一层脚本把它们装好、配好、跑起来。
+The things chess training needs — analyzing games, finding mistakes, making puzzles, scheduling reviews, a puzzle bank, a sparring partner — already exist as decent open-source projects. No point writing them from scratch. So the approach here is: pick a few projects that are still maintained, let each handle one part, and write a thin layer of scripts to install, configure, and launch them.
 
-这个仓库就是那层脚本和说明，本身不含棋类逻辑。
+This repo is that scripts-and-notes layer. It has no chess logic of its own.
 
-## 各部分怎么配合
+## How the parts fit
 
-- blunder-trainer 是主体，一个人就能跑完整个流程：从 Lichess / Chess.com 拉对局，调 Stockfish 分析，把错误存进本地的 SQLite，再通过网页让你练题、看统计。
-- Stockfish 是它调用的引擎。
-- Lichess 开放题库是额外的战术题来源，想按主题或难度刷题时用，和上面的错题流程是分开的。
-- en-croissant 和 Maia 是独立软件，不在这个自动流程里，需要时单独开。
+- blunder-trainer is the main app and runs the whole flow on its own: pull games from Lichess / Chess.com, call Stockfish to analyze, store the mistakes in a local SQLite database, and serve a web page where you solve puzzles and look at stats.
+- Stockfish is the engine it calls.
+- The Lichess puzzle database is a separate source of tactics puzzles, used when I want to drill by theme or difficulty. It's independent from the game-analysis flow above.
+- en-croissant and Maia are standalone apps, not part of the automated flow — opened separately when needed.
 
-数据流大致是：
+Roughly, the data flows like this:
 
 ```
-Lichess / Chess.com 的对局
+Games from Lichess / Chess.com
         │
         ▼
-  blunder-trainer ──调用──► Stockfish
+  blunder-trainer ──calls──► Stockfish
         │
         ▼
-   本地 SQLite（存对局、错题、分析结果）
+   Local SQLite (games, mistakes, analysis)
         │
         ▼
-   网页界面（练题、看统计）
+   Web UI (solve puzzles, view stats)
 ```
 
-## 现在做到哪一步
+## Where it is right now
 
-对局分析和"错题 + 间隔重复"这两块，blunder-trainer 已经完整覆盖，直接用就行。
+Game analysis and the "mistakes + spaced repetition" loop are both fully covered by blunder-trainer, so that part just works.
 
-更进一步的东西——比如把错误归类到具体知识点、再排成一套课程、按掌握程度推进——现在还没做。等用一阵、积累了真实数据、看清楚自己到底卡在哪，再决定要不要在现有的那些库（chess.js、chessground、python-chess）上自己写这一层。眼下不急着写。
+The further stuff — tagging mistakes to specific concepts, arranging those into a course, advancing by how well I've actually learned something — isn't built yet. I'll use this for a while first, collect some real data, see where I'm actually stuck, and then decide whether to write that layer myself on top of the existing libraries (chess.js, chessground, python-chess). No rush on it.

@@ -1,42 +1,42 @@
-# 用到的组件
+# Components
 
-每个都是独立的开源项目，这里只是引用，没改它们的源码。
+Each of these is a separate open-source project. They're only referenced here — none of their source is modified.
 
 ## blunder-trainer
 
-核心。拉我的 Lichess / Chess.com 对局，用 Stockfish 分析，把我走错的局面做成能反复练的题，练过的按间隔重复安排复习，还有个仪表盘看自己哪种错最多。
+The core. Pulls my Lichess / Chess.com games, analyzes them with Stockfish, turns the positions where I went wrong into puzzles I can redo, schedules the ones I miss for spaced-repetition review, and has a dashboard for seeing which mistakes I make most.
 
-- 出处：https://github.com/MrLokans/chess-blunder-trainer
-- 许可：AGPL-3.0，Python 写的，一直在更新
-- 以子模块形式放在 components/blunder-trainer
+- Source: https://github.com/MrLokans/chess-blunder-trainer
+- License: AGPL-3.0, written in Python, actively maintained
+- Included as a submodule at components/blunder-trainer
 
 ## Stockfish
 
-引擎，分析对局和局面都靠它。
+The engine. Everything that analyzes a game or position goes through it.
 
-- 出处：https://github.com/official-stockfish/Stockfish ，GPL-3.0
-- 装法：brew install stockfish，装完在 /opt/homebrew/bin/stockfish
+- Source: https://github.com/official-stockfish/Stockfish , GPL-3.0
+- Install: brew install stockfish (ends up at /opt/homebrew/bin/stockfish)
 
-## Lichess 开放题库（可选）
+## Lichess puzzle database (optional)
 
-六百多万道战术题，字段有 FEN、Moves、Rating、Themes 等，CC0 协议随便用。想按主题或难度练的时候用得上。
+6M+ tactics puzzles with fields like FEN, Moves, Rating, Themes. CC0, free to use. Handy when I want to drill by theme or difficulty.
 
-- 下载：https://database.lichess.org/lichess_db_puzzle.csv.zst
-- setup.sh 加 --with-puzzles 会下到 data/ 下
+- Download: https://database.lichess.org/lichess_db_puzzle.csv.zst
+- setup.sh --with-puzzles downloads it into data/
 
-## en-croissant（单独装）
+## en-croissant (install separately)
 
-一个桌面分析软件，导入对局、Stockfish 批量跑、评估曲线、开局浏览器这些都有，算是把深度分析和开局库这块现成做好了，不用自己写。
+A desktop analysis app — importing games, batch Stockfish runs, evaluation graphs, an opening explorer. It covers the deeper analysis and opening-prep side, so I don't have to build that myself.
 
-- 出处：https://github.com/franciscoBSalgueiro/en-croissant ，GPL-3.0
-- 到 Releases 下 macOS 安装包
+- Source: https://github.com/franciscoBSalgueiro/en-croissant , GPL-3.0
+- Grab the macOS build from Releases
 
-## Maia（可选）
+## Maia (optional)
 
-训练出来像人一样下棋的引擎，有 1100 / 1500 / 1900 几档。拿来当陪练比 Stockfish 更贴近实战，复盘也更有参考意义。需要配 lc0 和权重文件。
+An engine trained to play like a human, with 1100 / 1500 / 1900 levels. Makes for a more realistic sparring partner than Stockfish, and more useful for review. Needs lc0 and a weights file.
 
-- 出处：https://github.com/CSSLab/maia-chess ，GPL-3.0
+- Source: https://github.com/CSSLab/maia-chess , GPL-3.0
 
-## 以后自己写界面时会用到的库
+## Libraries for later, if I build my own UI
 
-jhlywa/chess.js（规则）、lichess-org/chessground（棋盘）、niklasf/python-chess（后端读 PGN、调引擎）、nmrugg/stockfish.js（浏览器里跑引擎）。现在还没到这一步。
+jhlywa/chess.js (rules), lichess-org/chessground (board), niklasf/python-chess (reading PGNs and talking to the engine on the backend), nmrugg/stockfish.js (running the engine in the browser). Not at that stage yet.

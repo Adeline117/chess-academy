@@ -1,54 +1,54 @@
 # Personal Chess Academy
 
-一个给自己用的国际象棋训练系统。
+A chess training setup for personal use.
 
-**这个仓库本身不包含棋类功能的代码。** 它的作用是把几个现成的开源项目装好、配好、一键跑起来。真正干活的程序是一个叫 blunder-trainer 的开源项目，以子模块的形式放在 `components/blunder-trainer` 里。
+**This repository doesn't contain any chess functionality itself.** Its job is to install, configure, and launch a few existing open-source projects. The program that actually does the work is an open-source project called blunder-trainer, included here as a submodule under `components/blunder-trainer`.
 
-## 它能做什么
+## What it does
 
-它解决一个具体问题：下棋总是重复犯同样的错误（比如没看到对方的威胁、把棋子白白送掉）。与其在网上做一堆和自己无关的随机战术题，不如直接拿自己下过的真实对局来练。
+It tackles one specific problem: you keep making the same mistakes over and over (missing the opponent's threat, hanging a piece). Instead of grinding random tactics puzzles that have nothing to do with your own play, you train on your actual games.
 
-具体流程是：
+The flow is:
 
-1. 从 Lichess 或 Chess.com 自动下载你下过的对局
-2. 用 Stockfish 引擎逐局分析，找出你走错的那几步
-3. 把每个走错的局面变成一道题，让你从那个局面重新找正确着法
-4. 答错的题按间隔重复的节奏安排复习
-5. 一个统计页面告诉你：哪种错误最多、在开局还是残局犯得多、什么时间控制下最容易崩
+1. Download your games automatically from Lichess or Chess.com
+2. Analyze each game with the Stockfish engine and find the moves where you went wrong
+3. Turn each of those positions into a puzzle, asking you to find the right move from that exact spot
+4. Schedule the ones you got wrong for spaced-repetition review
+5. Show stats on a dashboard: which mistakes are most common, whether they happen more in the opening or endgame, which time control trips you up most
 
-全程在你自己的电脑上跑，数据不外传。
+Everything runs on your own machine. Nothing leaves it.
 
-## 安装
+## Install
 
-需要先装好 git、Node.js、以及 uv（Python 包管理器）。然后：
+You'll need git, Node.js, and uv (a Python package manager) installed first. Then:
 
 ```bash
-git clone --recursive <repo-url>   # --recursive 很重要，会把子模块一起拉下来
+git clone --recursive <repo-url>   # --recursive matters: it pulls the submodule too
 cd chess-academy
-./setup.sh                         # 自动装 Stockfish 引擎、Python 依赖、编译前端
+./setup.sh                         # installs Stockfish, Python deps, builds the frontend
 ```
 
-## 使用
+## Usage
 
 ```bash
-cp .env.example .env               # 打开 .env，填上你的 Lichess 或 Chess.com 用户名（至少一个）
-./start.sh                         # 启动，然后浏览器打开 http://localhost:8000
+cp .env.example .env               # open .env and add your Lichess or Chess.com username (at least one)
+./start.sh                         # start it, then open http://localhost:8000 in a browser
 ```
 
-第一次启动后，它会在后台下载并分析你的对局。这一步比较慢，页面会显示"正在分析"，题目随着分析完成陆续出现。进度可以在网页的 Management 页看。
+On first launch it downloads and analyzes your games in the background. This part is slow — the page shows an "analyzing" state and puzzles appear as the analysis finishes. You can watch progress on the Management page.
 
-## 用到的开源项目
+## What it's built from
 
-| 名字 | 作用 | 怎么来的 |
+| Name | Role | How it's included |
 |---|---|---|
-| blunder-trainer | 整套系统的主体：下载对局、分析、出错题、间隔重复、统计 | 已作为子模块放进来 |
-| Stockfish | 分析棋局用的引擎 | setup.sh 自动安装 |
-| Lichess 开放题库 | 六百多万道战术题，想按主题额外练时用 | setup.sh 加 `--with-puzzles` 可下载 |
-| en-croissant | 单独的桌面软件，做更深度的对局分析和开局库 | 想用的话自己去装，见 docs |
-| Maia | 像人一样下棋的陪练引擎 | 可选，见 docs |
+| blunder-trainer | The main app: downloads games, analyzes, generates puzzles, spaced repetition, stats | Already included as a submodule |
+| Stockfish | The engine used to analyze positions | Installed by setup.sh |
+| Lichess puzzle database | 6M+ tactics puzzles, for extra themed practice | Optional, `setup.sh --with-puzzles` downloads it |
+| en-croissant | A separate desktop app for deeper game analysis and opening prep | Install it yourself if you want it, see docs |
+| Maia | An engine that plays like a human, for practice games | Optional, see docs |
 
-每个项目的出处、许可证、详细说明在 `docs/COMPONENTS.md`。整个系统是怎么搭起来的、各部分怎么配合，在 `docs/ARCHITECTURE.md`。
+Each project's source, license, and details are in `docs/COMPONENTS.md`. How the whole thing fits together is in `docs/ARCHITECTURE.md`.
 
-## 关于隐私
+## Privacy
 
-`.env`（里面有你的用户名）和 `data/`（里面是你的对局和分析结果）都写进了 `.gitignore`，不会被提交到 GitHub。所以仓库虽然是公开的，但你的对局记录和个人配置始终只留在本机。
+`.env` (which holds your username) and `data/` (your games and analysis results) are both in `.gitignore`, so they're never committed to GitHub. The repo is public, but your game history and personal config stay on your machine.

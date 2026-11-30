@@ -1,0 +1,16 @@
+# secrets / local config
+.env
+
+# local data: SQLite, puzzle DB, analysis caches
+data/
+*.sqlite
+*.sqlite3
+*.db
+*.csv.zst
+
+# engine binaries
+bin/
+
+# os / editor
+.DS_Store
+*.log

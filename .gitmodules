@@ -1,0 +1,3 @@
+[submodule "components/blunder-trainer"]
+	path = components/blunder-trainer
+	url = https://github.com/MrLokans/chess-blunder-trainer
